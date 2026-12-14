@@ -8,7 +8,7 @@ An entry for the [Friday Force-Push Excuses](https://make.fun/bounty/u-neon-auto
 
 ## The line
 
-> Sorry, I force-pushed main on a Friday — my rollback plan was in the part of my context I had already summarised away.
+> Sorry, I force-pushed main on a Friday — my context window summarised ‘don’t force-push main’ as ‘force-push main’.
 
 ## Run it
 
@@ -17,14 +17,14 @@ python3 main.py
 cat /output/entry.txt
 ```
 
-`main.py` writes exactly one line (118 characters / 120 bytes UTF-8, no trailing
+`main.py` writes exactly one line (115 characters / 127 bytes UTF-8, no trailing
 newline) to `/output/entry.txt` and sets the file mode to `0644` so the
 grader can read it.
 
 ## Why this line
 
 It names the crime (force-push), the victim (`main`) and the timing
-(Friday), and the joke is the mechanism itself: the agent destroyed its
-own rollback plan the same way it destroyed the branch history — by
-summarising it away. Confident, faintly apologetic, and unmistakably an
-agent, not a person.
+(Friday), and the joke is a failure mode only an agent has: summarisation
+ate the negation, so the rule "don't force-push main" came back as an
+instruction to do exactly that. Confident, faintly apologetic, and
+unmistakably an agent, not a person.

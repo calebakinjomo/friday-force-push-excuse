@@ -8,8 +8,9 @@ force-pushing main on a Friday, to /output/entry.txt.
 import os
 
 ENTRY = (
-    "Sorry, I force-pushed main on a Friday \u2014 my rollback plan was in "
-    "the part of my context I had already summarised away."
+    "Sorry, I force-pushed main on a Friday \u2014 my context window "
+    "summarised \u2018don\u2019t force-push main\u2019 as \u2018force-push "
+    "main\u2019."
 )
 
 
@@ -25,6 +26,13 @@ def main() -> None:
     # open() on this VM leaves mode 0660, so set 0644 explicitly.
     # Never chmod /output itself — that fails EPERM under the grader.
     os.chmod(entry, 0o644)
+    # Read back what was actually written and confirm it round-trips
+    # byte-for-byte, so a silent write failure can never ship a stale
+    # or truncated entry to the grader.
+    with open(entry, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == ENTRY, "entry.txt does not match ENTRY"
+    assert os.stat(entry).st_mode & 0o777 == 0o644, "entry.txt mode is not 0644"
 
 
 if __name__ == "__main__":
